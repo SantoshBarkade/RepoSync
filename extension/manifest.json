@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "RepoSync",
+  "version": "2.0.0",
+  "description": "Detects accepted coding submissions and securely syncs metadata to the local RepoSync backend.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": [
+    "http://localhost:8085/*",
+    "https://leetcode.com/*",
+    "https://www.geeksforgeeks.org/*",
+    "https://codeforces.com/*",
+    "https://www.hackerrank.com/*",
+    "https://www.codechef.com/*",
+    "https://atcoder.jp/*",
+    "https://www.interviewbit.com/*",
+    "https://www.naukri.com/code360/*",
+    "https://www.spoj.com/*",
+    "https://www.hackerearth.com/*"
+  ],
+  "background": { "service_worker": "background/background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "RepoSync",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    { "matches": ["https://leetcode.com/*"], "js": ["common/constants.js","common/logger.js","common/utils.js","common/validator.js","common/payload.js","content/common/observer.js","content/common/parser.js","content/common/extractor.js","content/leetcode/parser.js","content/leetcode/detector.js"], "run_at": "document_idle" },
+    { "matches": ["https://www.geeksforgeeks.org/*"], "js": ["common/constants.js","common/logger.js","common/utils.js","common/validator.js","common/payload.js","content/common/observer.js","content/common/parser.js","content/common/extractor.js","content/gfg/parser.js","content/gfg/detector.js"], "run_at": "document_idle" },
+    { "matches": ["https://codeforces.com/*"], "js": ["common/constants.js","common/logger.js","common/utils.js","common/validator.js","common/payload.js","content/common/observer.js","content/common/parser.js","content/common/extractor.js","content/codeforces/parser.js","content/codeforces/detector.js"], "run_at": "document_idle" },
+    { "matches": ["https://www.hackerrank.com/*"], "js": ["common/constants.js","common/logger.js","common/utils.js","common/validator.js","common/payload.js","content/common/observer.js","content/common/parser.js","content/common/extractor.js","content/hackerrank/parser.js","content/hackerrank/detector.js"], "run_at": "document_idle" },
+    { "matches": ["https://www.codechef.com/*"], "js": ["common/constants.js","common/logger.js","common/utils.js","common/validator.js","common/payload.js","content/common/observer.js","content/common/parser.js","content/common/extractor.js","content/codechef/parser.js","content/codechef/detector.js"], "run_at": "document_idle" },
+    { "matches": ["https://atcoder.jp/*"], "js": ["common/constants.js","common/logger.js","common/utils.js","common/validator.js","common/payload.js","content/common/observer.js","content/common/parser.js","content/common/extractor.js","content/atcoder/parser.js","content/atcoder/detector.js"], "run_at": "document_idle" },
+    { "matches": ["https://www.interviewbit.com/*"], "js": ["common/constants.js","common/logger.js","common/utils.js","common/validator.js","common/payload.js","content/common/observer.js","content/common/parser.js","content/common/extractor.js","content/interviewbit/parser.js","content/interviewbit/detector.js"], "run_at": "document_idle" },
+    { "matches": ["https://www.naukri.com/code360/*"], "js": ["common/constants.js","common/logger.js","common/utils.js","common/validator.js","common/payload.js","content/common/observer.js","content/common/parser.js","content/common/extractor.js","content/codingninjas/parser.js","content/codingninjas/detector.js"], "run_at": "document_idle" },
+    { "matches": ["https://www.spoj.com/*"], "js": ["common/constants.js","common/logger.js","common/utils.js","common/validator.js","common/payload.js","content/common/observer.js","content/common/parser.js","content/common/extractor.js","content/spoj/parser.js","content/spoj/detector.js"], "run_at": "document_idle" },
+    { "matches": ["https://www.hackerearth.com/*"], "js": ["common/constants.js","common/logger.js","common/utils.js","common/validator.js","common/payload.js","content/common/observer.js","content/common/parser.js","content/common/extractor.js","content/hackerearth/parser.js","content/hackerearth/detector.js"], "run_at": "document_idle" }
+  ]
+}

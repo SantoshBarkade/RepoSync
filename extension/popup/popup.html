@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>RepoSync</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>RepoSync</h1>
+    <span id="version">v2.0.0</span>
+  </header>
+
+  <section class="status-block">
+    <div class="row"><span>Backend</span><span id="backendStatus" class="badge">checking...</span></div>
+    <div class="row"><span>Shared Secret</span><span id="secretStatus" class="badge">checking...</span></div>
+    <div class="row"><span>Queue Size</span><span id="queueSize">0</span></div>
+    <div class="row"><span>Last Sync</span><span id="lastSync">never</span></div>
+    <div class="row"><span>Last Error</span><span id="lastError">none</span></div>
+  </section>
+
+  <section class="secret-block">
+    <label for="secretInput">Shared Secret</label>
+    <input type="password" id="secretInput" placeholder="Enter shared secret (must match backend)" />
+    <button id="saveSecretBtn">Save Secret</button>
+  </section>
+
+  <section class="actions-block">
+    <button id="testBackendBtn">Test Backend</button>
+    <button id="retryQueueBtn">Retry Queue</button>
+    <button id="clearQueueBtn" class="danger">Clear Queue</button>
+  </section>
+
+  <footer>
+    <span id="footerMessage"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

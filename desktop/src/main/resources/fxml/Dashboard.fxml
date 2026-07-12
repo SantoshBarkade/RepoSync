@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.reposync.desktop.DashboardController"
+            prefWidth="1000" prefHeight="650">
+    <top>
+        <VBox spacing="4" style="-fx-padding: 12; -fx-background-color: #1f2937;">
+            <Label text="RepoSync Dashboard" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <HBox spacing="20">
+                <Label fx:id="totalLabel" text="Total: 0" style="-fx-text-fill: #93c5fd;"/>
+                <Label fx:id="statusLabel" text="Connecting..." style="-fx-text-fill: #93c5fd;"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="submissionTable" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="colTitle" text="Problem" prefWidth="350"/>
+                <TableColumn fx:id="colPlatform" text="Platform" prefWidth="180"/>
+                <TableColumn fx:id="colLanguage" text="Language" prefWidth="150"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="150"/>
+            </columns>
+            <BorderPane.margin>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </BorderPane.margin>
+        </TableView>
+    </center>
+</BorderPane>

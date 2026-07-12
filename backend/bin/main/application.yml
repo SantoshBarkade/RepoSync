@@ -1,0 +1,44 @@
+server:
+  port: 8085
+
+spring:
+  datasource:
+    url: jdbc:sqlite:${user.home}/.reposync/reposync.db
+    driver-class-name: org.sqlite.JDBC
+
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+reposync:
+  extension:
+    shared-secret: "Reposync@2026#A8X9LmPq72!Secure"
+
+  github:
+    token: "YOUR_GITHUB_TOKEN"
+
+  repository:
+    local-path: "${user.home}/RepoSync-Solutions"
+    remote-url: "https://github.com/SantoshBarkade/RepoSync-Solutions.git"
+    default-branch: "main"
+
+  sync:
+    auto-commit: true
+    auto-push: true
+    retry-max-attempts: 5
+    retry-backoff-seconds: 10
+
+logging:
+  level:
+    com.reposync: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+
+  file:
+    name: ${user.home}/.reposync/logs/reposync.log
