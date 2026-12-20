@@ -1,0 +1,21 @@
+# Local build output and IDE state
+.gradle/
+build/
+bin/
+out/
+*.class
+.idea/
+.vscode/
+*.iml
+
+# Local application data
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.log
+.reposync/
+application-local.yml
+node_modules/
+.DS_Store
