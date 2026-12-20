@@ -1,30 +1,37 @@
-const assert = require("assert");
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
 
-function validatePayload(payload) {
-  const REQUIRED_FIELDS = ["platform", "problemSlug", "problemTitle", "language", "sourceCode"];
-  const errors = [];
-  if (!payload || typeof payload !== "object") return { valid: false, errors: ["Payload is not an object"] };
-  for (const field of REQUIRED_FIELDS) {
-    if (!payload[field] || String(payload[field]).trim().length === 0) errors.push(`Missing required field: ${field}`);
-  }
-  return { valid: errors.length === 0, errors };
-}
+require("../extension/common/constants.js");
+require("../extension/common/validator.js");
+const { validatePayload } = globalThis.RepoSync.Validator;
+const sample = {
+  platform: "leetcode", problemSlug: "two-sum", problemTitle: "Two Sum",
+  language: "java", sourceCode: "class Solution {}"
+};
 
-{
-  const payload = { platform: "leetcode", problemSlug: "two-sum", problemTitle: "Two Sum", language: "java", sourceCode: "class Solution {}" };
-  const result = validatePayload(payload);
-  assert.strictEqual(result.valid, true, "Valid payload should pass validation");
-}
-{
-  const payload = { platform: "leetcode", problemSlug: "two-sum", problemTitle: "Two Sum", language: "java" };
-  const result = validatePayload(payload);
-  assert.strictEqual(result.valid, false, "Payload missing sourceCode should fail");
-  assert.ok(result.errors.some(e => e.includes("sourceCode")));
-}
-{
-  const result = validatePayload({});
-  assert.strictEqual(result.valid, false);
-  assert.strictEqual(result.errors.length, 5);
+test("accepts a complete submission", () => {
+  assert.equal(validatePayload(sample).valid, true);
+});
+
+for (const field of Object.keys(sample)) {
+  test(`rejects missing or blank ${field}`, () => {
+    const incomplete = { ...sample };
+    delete incomplete[field];
+    for (const input of [incomplete, { ...sample, [field]: "  " }]) {
+      const result = validatePayload(input);
+      assert.equal(result.valid, false);
+      assert.ok(result.errors.some(error => error.includes(field)));
+    }
+  });
 }
 
-console.log("validator.test.js: ALL TESTS PASSED");
+test("reports all missing fields and handles null", () => {
+  assert.equal(validatePayload({}).errors.length, 5);
+  assert.equal(validatePayload(null).valid, false);
+});
+
+test("accepts 200000 characters and rejects one more", () => {
+  const sourceCode = "x".repeat(200000);
+  assert.equal(validatePayload({ ...sample, sourceCode }).valid, true);
+  assert.equal(validatePayload({ ...sample, sourceCode: sourceCode + "x" }).valid, false);
+});
